@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>noirsystems — the invisible systems behind the future</title>
+<meta name="description" content="Cinematic noir explainers on cybercrime, hacks and the technology nobody sees. Every claim is sourced and labeled: confirmed, reported or disputed. No hype. No clickbait. No panic.">
+<meta property="og:title" content="noirsystems — the invisible systems behind the future">
+<meta property="og:description" content="Cinematic noir explainers on cybercrime, hacks and the technology nobody sees. No hype. No clickbait. No panic.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+@font-face{font-family:'Quicksand';src:url('fonts/Quicksand-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Quicksand';src:url('fonts/Quicksand-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Quicksand';src:url('fonts/Quicksand-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --ink:#0a0909;
+  --ink2:#121010;
+  --ivory:#eee5d0;
+  --ivory-dim:#a89f8a;
+  --red:#c22426;
+  --red-deep:#9e1c1e;
+  --line:rgba(238,229,208,.13);
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Quicksand',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:500;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--red);color:var(--ivory)}
+a{color:inherit;text-decoration:none}
+
+/* film grain */
+body::after{
+  content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite;
+}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(4%,2%)}}
+
+.mono{font-family:var(--mono);font-weight:400;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem}
+
+/* ============ HERO ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4vw;background:linear-gradient(rgba(10,9,9,.75),transparent)}
+.wordmark{font-weight:700;font-size:1.25rem;letter-spacing:.01em}
+.wordmark .sys{color:var(--red)}
+nav{display:flex;gap:2.2rem}
+nav a{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim);transition:color .25s}
+nav a:hover{color:var(--ivory)}
+
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(480px,46%) 1fr;background:var(--ink)}
+.hero-media{position:relative;overflow:hidden;min-height:420px}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% center;filter:brightness(.88)}
+.hero-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,var(--ink) 0%,rgba(10,9,9,.4) 12%,transparent 26%),
+  radial-gradient(ellipse at 50% 112%,rgba(194,36,38,.16),transparent 55%),
+  linear-gradient(rgba(10,9,9,.4),transparent 24%,transparent 72%,rgba(10,9,9,.45))}
+.hero-media::after{content:"";position:absolute;left:8%;right:8%;bottom:5.5%;height:1px;z-index:1;background:linear-gradient(90deg,transparent,rgba(194,36,38,.55),transparent)}
+.hero-media .tag{position:absolute;right:1.4rem;bottom:1.1rem;z-index:2;color:var(--ivory-dim);opacity:.85}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:18vh 3.5rem 10vh 4vw;max-width:640px}
+.hero .kicker{color:var(--ivory-dim);margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
+.hero .kicker::before{content:"";width:34px;height:1px;background:var(--red)}
+h1{font-size:clamp(2.1rem,5.4vw,4.4rem);font-weight:700;line-height:1.06;letter-spacing:-.015em;max-width:16ch;text-shadow:0 2px 30px rgba(10,9,9,.9),0 0 8px rgba(10,9,9,.7)}
+h1 em{font-style:normal;color:var(--red);text-shadow:0 0 26px rgba(194,36,38,.5)}
+.hero p.lede{margin-top:1.3rem;max-width:52ch;color:#cfc6b2;font-size:clamp(1rem,1.4vw,1.15rem);text-shadow:0 1px 16px rgba(10,9,9,.95),0 0 6px rgba(10,9,9,.8)}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.1rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;padding:.95rem 1.6rem;border:1px solid var(--line);transition:all .25s;background:rgba(10,9,9,.4);backdrop-filter:blur(4px)}
+.btn.primary{background:var(--red-deep);border-color:var(--red);color:var(--ivory)}
+.btn.primary:hover{background:var(--red);box-shadow:0 0 34px rgba(194,36,38,.45)}
+.btn.ghost:hover{border-color:var(--ivory);color:var(--ivory)}
+
+
+/* ============ TICKER ============ */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink2);padding:.85rem 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:3.5rem;white-space:nowrap;width:max-content;animation:tick 26s linear infinite}
+.ticker span{font-family:var(--mono);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim)}
+.ticker span b{color:var(--red);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+section{padding:7.5rem 4vw;max-width:1240px;margin:0 auto}
+.sec-label{color:var(--red);margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+.sec-label::before{content:"";width:26px;height:1px;background:var(--red)}
+h2{font-size:clamp(1.8rem,3.6vw,3rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* rule */
+.rule-statement{font-size:clamp(1.6rem,3.2vw,2.7rem);font-weight:600;line-height:1.25;max-width:26ch}
+.rule-statement em{font-style:normal;color:var(--red)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3.4rem}
+.stamp{background:var(--ink);padding:1.8rem 1.6rem}
+.stamp .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;padding:.42rem .8rem;border:1px solid currentColor;transform:rotate(-1.5deg)}
+.stamp[data-s="confirmed"] .tag{color:#7ec98a}
+.stamp[data-s="reported"] .tag{color:#e0b356}
+.stamp[data-s="disputed"] .tag{color:var(--red)}
+.stamp p{margin-top:1.1rem;color:var(--ivory-dim);font-size:.95rem}
+.rule-foot{margin-top:2.2rem;color:var(--ivory-dim);font-size:.95rem;max-width:60ch}
+.rule-foot b{color:var(--ivory);font-weight:600}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:3.4rem}
+.pillar{border:1px solid var(--line);padding:2.2rem 1.9rem;position:relative;overflow:hidden;transition:border-color .3s;background:linear-gradient(160deg,rgba(238,229,208,.025),transparent 45%)}
+.pillar:hover{border-color:rgba(194,36,38,.55)}
+.pillar .num{font-family:var(--mono);color:var(--red);font-size:.72rem;letter-spacing:.25em}
+.pillar h3{margin-top:1rem;font-size:1.35rem;font-weight:700}
+.pillar p{margin-top:.8rem;color:var(--ivory-dim);font-size:.97rem}
+.pillar::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .45s ease}
+.pillar:hover::after{width:100%}
+
+/* case files */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-top:3.4rem}
+.file{border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;background:var(--ink2);transition:transform .3s ease,border-color .3s,box-shadow .3s}
+.file:hover{transform:translateY(-5px);border-color:rgba(194,36,38,.6);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.file .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.file .thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.9);transition:transform .6s ease,filter .4s;display:block}
+.file:hover .thumb img{transform:scale(1.05);filter:brightness(1) saturate(1)}
+.file .kind{position:absolute;top:.8rem;left:.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(10,9,9,.82);border:1px solid var(--line);padding:.3rem .65rem;color:var(--ivory-dim)}
+.file .kind.long{color:var(--red);border-color:rgba(194,36,38,.5)}
+.file .body{padding:1.3rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.file h3{font-size:1.06rem;font-weight:600;line-height:1.35}
+.file .go{margin-top:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim);transition:color .25s}
+.file:hover .go{color:var(--red)}
+.files-foot{margin-top:2rem}
+.files-foot a{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim);border-bottom:1px solid var(--red);padding-bottom:.2rem;transition:color .25s}
+.files-foot a:hover{color:var(--ivory)}
+
+/* signal / links */
+.signal{border-top:1px solid var(--line)}
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3.2rem}
+.chan{background:var(--ink);padding:1.9rem 1.7rem;display:flex;flex-direction:column;gap:.5rem;transition:background .3s}
+.chan:hover{background:var(--ink2)}
+.chan .name{font-weight:700;font-size:1.1rem}
+.chan .handle{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--red)}
+.chan .what{color:var(--ivory-dim);font-size:.88rem;margin-top:.3rem}
+
+footer{border-top:1px solid var(--line);padding:3rem 4vw 3.4rem;display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center;color:var(--ivory-dim)}
+footer .mono{font-size:.64rem}
+footer .mark{font-weight:700;color:var(--ivory)}
+footer .mark .sys{color:var(--red)}
+
+@media (max-width:900px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-inner{padding:20vh 6vw 3.2rem;max-width:none}
+  .hero-media{aspect-ratio:16/9;min-height:0}
+  .hero-media video{object-position:left center}
+  section{padding:12vh 5vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="#top">noir<span class="sys">systems</span></a>
+  <nav>
+    <a href="#rule">The Rule</a>
+    <a href="#pillars">Coverage</a>
+    <a href="#files">Case Files</a>
+    <a href="#follow">Follow</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <p class="kicker mono">Case files from the machinery nobody sees</p>
+    <h1>The invisible systems<br>behind the <em>future</em>.</h1>
+    <p class="lede">Cinematic noir explainers on cybercrime, hacks and the technology, money and decisions underneath the headlines. Every claim is sourced and labeled: confirmed, reported or disputed.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://www.youtube.com/@noirsystems" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn ghost" href="#files">Open the case files</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="assets/poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <span class="tag mono">Signal · Berlin</span>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>No hype.</b></span><span>No clickbait.</span><span>No panic.</span><span>Sources named in every video.</span><span>Corrections pinned.</span>
+    <span><b>No hype.</b></span><span>No clickbait.</span><span>No panic.</span><span>Sources named in every video.</span><span>Corrections pinned.</span>
+  </div>
+</div>
+
+<!-- THE RULE -->
+<section id="rule" class="reveal">
+  <p class="sec-label mono">01 — The Rule</p>
+  <p class="rule-statement">A claim stays a claim until it is <em>confirmed</em> — and every video says which is which.</p>
+  <div class="stamps">
+    <div class="stamp" data-s="confirmed">
+      <span class="tag">Confirmed</span>
+      <p>Backed by primary sources, court filings, code or data. Named on screen.</p>
+    </div>
+    <div class="stamp" data-s="reported">
+      <span class="tag">Reported</span>
+      <p>Credible reporting, not yet independently verified. Treated as such.</p>
+    </div>
+    <div class="stamp" data-s="disputed">
+      <span class="tag">Disputed</span>
+      <p>Contested, denied or unresolved. You hear both sides and the doubt.</p>
+    </div>
+  </div>
+  <p class="rule-foot">Sources are named in every video. <b>Corrections get pinned</b> when we get something wrong.</p>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars" class="reveal">
+  <p class="sec-label mono">02 — Coverage</p>
+  <h2>Stories that sit underneath the headlines.</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="num">/ 01</span>
+      <h3>Cybercrime &amp; forensics</h3>
+      <p>How it was done, who says so, and what is actually proven.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">/ 02</span>
+      <h3>Future systems</h3>
+      <p>Infrastructure and the machinery nobody sees until it fails.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">/ 03</span>
+      <h3>Case studies</h3>
+      <p>What happened, what it cost, and what it means.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE FILES -->
+<section id="files" class="reveal">
+  <p class="sec-label mono">03 — Case Files</p>
+  <h2>Latest from the channel.</h2>
+  <div class="files">
+    <a class="file" href="https://youtu.be/OZJrPVctUtg" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/th_OZJrPVctUtg.jpg" alt="A Third of Bitcoin Is Exposed to Quantum Computers" loading="lazy"><span class="kind long">Feature</span></div>
+      <div class="body"><h3>A Third of Bitcoin Is Exposed to Quantum Computers</h3><span class="go">Watch →</span></div>
+    </a>
+    <a class="file" href="https://youtu.be/x0TGCH5jMDw" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/th_x0TGCH5jMDw.jpg" alt="Quantum Computers Won't Drain Bitcoin in One Day" loading="lazy"><span class="kind">Short</span></div>
+      <div class="body"><h3>Quantum Computers Won't Drain Bitcoin in One Day</h3><span class="go">Watch →</span></div>
+    </a>
+    <a class="file" href="https://youtu.be/Vj8qPGuL23E" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/th_Vj8qPGuL23E.jpg" alt="Hackers Turned Hundreds of Supermarket Fridges Into Ovens" loading="lazy"><span class="kind">Short</span></div>
+      <div class="body"><h3>Hackers Turned Hundreds of Supermarket Fridges Into Ovens</h3><span class="go">Watch →</span></div>
+    </a>
+    <a class="file" href="https://youtu.be/LZeJoNo83HA" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/th_LZeJoNo83HA.jpg" alt="Japan Just Made Hacking Back Legal" loading="lazy"><span class="kind">Short</span></div>
+      <div class="body"><h3>Japan Just Made Hacking Back Legal</h3><span class="go">Watch →</span></div>
+    </a>
+    <a class="file" href="https://youtu.be/Qr0rQJ7XhkA" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/th_Qr0rQJ7XhkA.jpg" alt="OpenAI's Own AI Drained a Crypto Wallet" loading="lazy"><span class="kind">Short</span></div>
+      <div class="body"><h3>OpenAI's Own AI Drained a Crypto Wallet. No One Told It To.</h3><span class="go">Watch →</span></div>
+    </a>
+  </div>
+  <p class="files-foot"><a href="https://www.youtube.com/@noirsystems/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>
+</section>
+
+<!-- FOLLOW -->
+<section id="follow" class="signal reveal">
+  <p class="sec-label mono">04 — Follow the signal</p>
+  <h2>New case files, regularly.</h2>
+  <div class="channels">
+    <a class="chan" href="https://www.youtube.com/@noirsystems" target="_blank" rel="noopener">
+      <span class="name">YouTube</span>
+      <span class="handle">@noirsystems</span>
+      <span class="what">The channel. Films and Shorts.</span>
+    </a>
+    <a class="chan" href="https://x.com/n0irsystems" target="_blank" rel="noopener">
+      <span class="name">X</span>
+      <span class="handle">@n0irsystems</span>
+      <span class="what">Signals between releases.</span>
+    </a>
+    <a class="chan" href="https://www.tiktok.com/@n0irsystems" target="_blank" rel="noopener">
+      <span class="name">TikTok</span>
+      <span class="handle">@n0irsystems</span>
+      <span class="what">Shorts, vertical cut.</span>
+    </a>
+    <a class="chan" href="https://github.com/noirsystems-web" target="_blank" rel="noopener">
+      <span class="name">GitHub</span>
+      <span class="handle">noirsystems-web</span>
+      <span class="what">How the films get made.</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="mark">noir<span class="sys">systems</span></span>
+  <span class="mono">© 2026 · Berlin · No hype. No clickbait. No panic.</span>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')}),1200);
+</script>
+
+</body>
+</html>
